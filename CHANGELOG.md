@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.3.0
+
+- Add Antigravity CLI (`agy`) from the official GitHub releases for amd64
+  and arm64
+
 ## 1.1.0
 
 - Add headless Chrome for Testing as the browser prerequisite for
