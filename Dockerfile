@@ -32,7 +32,7 @@ RUN case "${TARGETARCH}" in \
 FROM ubuntu:26.04
 
 ARG TARGETARCH
-LABEL version="1.2.0"
+LABEL version="1.3.0"
 
 # Set non-interactive mode for apt
 ENV DEBIAN_FRONTEND=noninteractive
@@ -313,6 +313,24 @@ RUN set -eux; \
     [ -n "$bin" ] || { echo >&2 "error: no opencode CLI binary found after install"; exit 1; }; \
     "$bin" --version; \
     ln -sf "$(command -v "$bin")" /usr/local/bin/opencode
+
+# Install Antigravity CLI globally so home volumes cannot shadow the binary.
+# renovate: datasource=github-releases depName=google-antigravity/antigravity-cli
+ENV AGY_VERSION=1.5.25
+RUN case "${TARGETARCH}" in \
+        amd64) agyArch='x64' ;; \
+        arm64) agyArch='arm64' ;; \
+        *) echo >&2 "error: unsupported architecture (${TARGETARCH})"; exit 1 ;; \
+    esac \
+    && agyTmpDir="$(mktemp -d)" \
+    && curl -fsSL \
+        "https://github.com/google-antigravity/antigravity-cli/releases/download/${AGY_VERSION}/agy_cli_linux_${agyArch}.tar.gz" \
+        -o "${agyTmpDir}/agy.tar.gz" \
+    && tar -xzf "${agyTmpDir}/agy.tar.gz" -C "${agyTmpDir}" antigravity \
+    && install -m755 "${agyTmpDir}/antigravity" /usr/local/bin/agy \
+    && rm "${agyTmpDir}/agy.tar.gz" "${agyTmpDir}/antigravity" \
+    && rmdir "${agyTmpDir}" \
+    && agy --version
 
 # Install Terraform
 RUN wget -O- https://apt.releases.hashicorp.com/gpg | gpg --dearmor > /usr/share/keyrings/hashicorp-archive-keyring.gpg \
