@@ -136,7 +136,7 @@ RUN case "${TARGETARCH}" in \
 
 # Install zoxide
 # renovate: datasource=github-releases depName=ajeetdsouza/zoxide
-ENV ZOXIDE_VERSION=0.10.0
+ENV ZOXIDE_VERSION=0.11.0
 RUN case "${TARGETARCH}" in \
     amd64) dockerArch='x86_64-unknown-linux-musl' ;; \
     arm64) dockerArch='aarch64-unknown-linux-musl' ;; \
@@ -149,7 +149,7 @@ RUN case "${TARGETARCH}" in \
 
 # Install atuin (shell history)
 # renovate: datasource=github-releases depName=atuinsh/atuin
-ENV ATUIN_VERSION=18.25.1
+ENV ATUIN_VERSION=18.26.0
 RUN case "${TARGETARCH}" in \
     amd64) dockerArch='x86_64-unknown-linux-musl' ;; \
     arm64) dockerArch='aarch64-unknown-linux-musl' ;; \
@@ -243,7 +243,7 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
 
 # Install pnpm globally (pinned)
 # renovate: datasource=npm depName=pnpm
-ENV PNPM_VERSION=12.23.0
+ENV PNPM_VERSION=12.26.0
 RUN npm install -g pnpm@"${PNPM_VERSION}" \
     && pnpm --version
 
@@ -256,7 +256,7 @@ RUN npm install -g pnpm@"${PNPM_VERSION}" \
 # NOTE: a non-root container usually can't use the Chrome sandbox, so the
 # helper passes --no-sandbox.
 # renovate: datasource=custom.chrome-for-testing depName=chrome versioning=loose
-ENV CHROME_VERSION=158.0.8127.88
+ENV CHROME_VERSION=158.0.8127.107
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         libnspr4 \
@@ -303,7 +303,7 @@ ENV BU_CDP_URL=http://127.0.0.1:9222
 # instead of leaving a dangling `opencode` symlink.
 # Config is shared at ~/.config/opencode (V2 translates V1 in-memory).
 # renovate: datasource=npm depName=@opencode/cli
-ENV OPENCODE_VERSION=2.4.3
+ENV OPENCODE_VERSION=2.4.5
 RUN set -eux; \
     npm install -g @opencode/cli@"${OPENCODE_VERSION}"; \
     bin=""; \
