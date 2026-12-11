@@ -256,7 +256,7 @@ RUN npm install -g pnpm@"${PNPM_VERSION}" \
 # NOTE: a non-root container usually can't use the Chrome sandbox, so the
 # helper passes --no-sandbox.
 # renovate: datasource=custom.chrome-for-testing depName=chrome versioning=loose
-ENV CHROME_VERSION=158.0.8127.107
+ENV CHROME_VERSION=159.0.8154.59
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         libnspr4 \
